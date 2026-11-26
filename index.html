@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow" data-podglad>
+<title>La Chocola Boutique - czekolady i praliny premium na prezent | Kielce</title>
+<meta name="description" content="Ręcznie robione czekolady, praliny, czekoladowe cygara i kremy w eleganckich opakowaniach. Sklep online z wysyłką oraz butik w Kielcach, ul. Kochanowskiego 24B.">
+<link rel="preload" href="fonts/cormorant-garamond-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/manrope-rdzen.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" type="image/webp" imagesrcset="img/hero-640.webp 640w, img/hero-1024.webp 1024w, img/hero-1600.webp 1600w, img/hero-1920.webp 1920w" imagesizes="100vw" fetchpriority="high">
+<style>
+@font-face{font-family:"Manrope";font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/manrope-rdzen.woff2) format("woff2");unicode-range:U+0020-007E,U+00A0,U+00A9,U+00AB,U+00B0,U+00B7,U+00BB,U+00D3,U+00D7,U+00F3,U+2013-2014,U+2018-2019,U+201C-201E,U+2022,U+2026,U+20AC}
+@font-face{font-family:"Manrope";font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/manrope-pl.woff2) format("woff2");unicode-range:U+0104-0107,U+0118-0119,U+0141-0144,U+015A-015B,U+0179-017C}
+@font-face{font-family:"Cormorant";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/cormorant-garamond-600.woff2) format("woff2")}
+:root{
+  --miedz:#B36631;      /* ciemna miedź z logo */
+  --miedz-j:#D28A63;    /* jasna miedź z logo */
+  --gorzka:#171210;     /* czerń pudełek */
+  --kakao:#3A2418;
+  --tekst:#221A16;
+  --szary:#F3F3F4;
+  --linia:#E3E1E0;
+  --szer:1240px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 16px/1.65 "Manrope",system-ui,sans-serif;color:var(--tekst);background:#fff;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:"Cormorant",Georgia,serif;font-weight:600;line-height:1.08;margin:0;letter-spacing:.005em}
+h2{font-size:clamp(34px,4.6vw,58px)}
+h3{font-size:clamp(24px,2.2vw,30px)}
+p{margin:0 0 1em}
+.wrap{max-width:var(--szer);margin:0 auto;padding:0 20px}
+.sekcja{padding:clamp(64px,9vw,120px) 0}
+.szara{background:var(--szary)}
+/* romb z logo - motyw przewodni */
+.romb{display:inline-block;width:.62em;height:.62em;background:linear-gradient(135deg,var(--miedz-j),var(--miedz));transform:rotate(45deg);flex:none}
+.sep{display:flex;align-items:center;gap:14px;margin:0 0 22px;color:var(--miedz)}
+.sep::before,.sep::after{content:"";height:1px;width:42px;background:currentColor;opacity:.6}
+.sep .romb{font-size:14px}
+.sep.lewy::before{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:0 30px;font:700 15px/1 "Manrope",sans-serif;letter-spacing:.02em;text-decoration:none;border:0;cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.btn-miedz{background:linear-gradient(135deg,#C47844,var(--miedz));color:#fff}
+.btn-miedz:hover{background:var(--kakao)}
+.btn-ciemny{background:var(--gorzka);color:#fff}
+.btn-ciemny:hover{background:var(--miedz)}
+.btn-obrys{border:1px solid currentColor;background:transparent}
+.btn .romb{font-size:10px;background:#fff}
+
+/* nagłówek */
+.top{position:absolute;inset:0 0 auto 0;z-index:20;color:#fff}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:88px;max-width:1440px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo svg{width:46px;height:46px;flex:none}
+.logo .nazwa{font-family:"Cormorant",serif;font-size:21px;letter-spacing:.2em;line-height:1}
+.logo .nazwa small{display:block;font-family:"Manrope",sans-serif;font-size:9px;letter-spacing:.62em;margin-top:6px;opacity:.85}
+.menu{display:flex;gap:30px;align-items:center;font-size:14.5px;font-weight:600}
+.menu a{text-decoration:none;opacity:.92;padding:6px 0;border-bottom:1px solid transparent}
+.menu a:hover{opacity:1;border-color:var(--miedz-j)}
+.koszyk{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:14px;border:1px solid rgba(255,255,255,.55);padding:10px 16px}
+.koszyk .romb{font-size:11px}
+.burger{display:none;background:none;border:0;color:inherit;width:46px;height:46px;cursor:pointer;padding:12px}
+.burger span{display:block;height:2px;background:currentColor;margin:6px 0;transition:transform .25s}
+.burger span:last-child{width:62%;margin-left:auto}
+
+/* pierwszy ekran */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;color:#fff;background:var(--gorzka);overflow:hidden}
+.hero picture,.hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,12,9,.86) 0%,rgba(18,12,9,.62) 38%,rgba(18,12,9,.08) 72%)}
+.hero .wrap{position:relative;z-index:2;width:100%;max-width:1440px;padding-top:110px;padding-bottom:80px}
+.hero-txt{max-width:820px}
+.hero h1{font-size:clamp(40px,5.6vw,80px);margin:0 0 22px}
+.hero h1 em{font-style:normal;color:var(--miedz-j);display:block}
+.hero p.lead{font-size:clamp(16px,1.35vw,19px);max-width:520px;margin:0 0 34px;color:rgba(255,255,255,.88)}
+.hero .akcje{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center}
+.hero .tel{font-weight:700;text-decoration:none;font-size:15px;display:inline-flex;align-items:center;gap:10px}
+.hero .tel .romb{font-size:9px}
+.hero-pasek{position:absolute;z-index:2;left:0;right:0;bottom:0;border-top:1px solid rgba(255,255,255,.16);background:rgba(18,12,9,.42);backdrop-filter:blur(3px)}
+.hero-pasek ul{display:flex;justify-content:space-between;gap:20px;list-style:none;margin:0 auto;max-width:1440px;padding:16px 20px;font-size:13.5px;font-weight:600;letter-spacing:.03em}
+.hero-pasek li{display:flex;align-items:center;gap:10px}
+.hero-pasek .romb{font-size:9px}
+
+/* kolekcje - przewijane */
+.naglowek{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:44px}
+.naglowek > div:first-child{min-width:min(100%,600px)}
+.naglowek p{max-width:460px;margin:0;color:#5A4E48}
+.strzalki{display:flex;gap:10px}
+.strzalki button{width:50px;height:50px;border:1px solid var(--linia);background:#fff;cursor:pointer;display:grid;place-items:center;transition:border-color .2s}
+.strzalki button:hover{border-color:var(--miedz)}
+.strzalki button::before{content:"";width:10px;height:10px;border:solid var(--tekst);border-width:0 2px 2px 0;transform:rotate(135deg);margin-left:4px}
+.strzalki button.dal::before{transform:rotate(-45deg);margin:0 4px 0 0}
+.tasma{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 3*22px)/4);gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px;cursor:grab}
+.tasma::-webkit-scrollbar{display:none}
+.tasma.ciag{cursor:grabbing;scroll-snap-type:none}
+.tasma > *{scroll-snap-align:start}
+.kol{text-decoration:none;display:block;user-select:none}
+.kol .foto{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--kakao)}
+.kol .foto img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;pointer-events:none}
+.kol:hover .foto img{transform:scale(1.04)}
+/* okienko w romb jak w pudełku La Chocola */
+.kol .foto::after{content:"";position:absolute;right:18px;bottom:18px;width:38px;height:38px;border:1.5px solid rgba(255,255,255,.85);transform:rotate(45deg);transition:background .3s}
+.kol:hover .foto::after{background:var(--miedz)}
+.kol h3{margin:18px 0 6px;display:flex;align-items:center;gap:12px}
+.kol h3 .romb{font-size:13px}
+.kol p{margin:0;color:#5A4E48;font-size:15px}
+
+/* sklep */
+.prod{background:#fff;display:flex;flex-direction:column;user-select:none}
+.prod .foto{aspect-ratio:1/1;overflow:hidden;background:#F1E6E5}
+.prod .foto img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.prod .opis{padding:18px 18px 20px;display:flex;flex-direction:column;gap:12px;flex:1}
+.prod h3{font-family:"Manrope",sans-serif;font-size:15px;font-weight:600;line-height:1.4;letter-spacing:0}
+.prod .dol{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.prod .cena{font-family:"Cormorant",serif;font-size:28px;color:var(--miedz);line-height:1}
+.prod .btn{min-height:42px;padding:0 16px;font-size:13px}
+.uwaga-cen{font-size:13px;color:#7A6E68;margin:22px 0 0}
+.kat-linki{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.kat-linki a{text-decoration:none;border:1px solid var(--linia);background:#fff;padding:10px 16px;font-size:14px;font-weight:600;transition:border-color .2s,color .2s}
+.kat-linki a:hover{border-color:var(--miedz);color:var(--miedz)}
+
+/* smak absolutny - ciemna sekcja */
+.smak{background:var(--gorzka);color:#fff;overflow:hidden}
+.smak .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(40px,7vw,110px);align-items:center}
+.okno{position:relative;aspect-ratio:1/1;max-width:600px;width:100%;margin:0 auto}
+.okno .ramka{position:absolute;inset:7%;transform:rotate(45deg);border:1.5px solid var(--miedz-j);opacity:.7}
+.okno picture img{width:100%;height:100%;object-fit:cover;clip-path:polygon(50% 4%,96% 50%,50% 96%,4% 50%)}
+.smak h2{margin-bottom:26px}
+.smak h2 em{font-style:normal;color:var(--miedz-j)}
+.smak p{color:rgba(255,255,255,.8)}
+.cechy{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;border-top:1px solid rgba(255,255,255,.16);padding-top:26px}
+.cechy b{display:block;font-family:"Cormorant",serif;font-size:34px;color:var(--miedz-j);font-weight:600;line-height:1;margin-bottom:8px}
+.cechy span{font-size:14px;color:rgba(255,255,255,.75);line-height:1.45;display:block}
+
+/* prezenty */
+.prezenty{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:1fr 1fr;gap:22px;min-height:680px}
+.kafel{position:relative;overflow:hidden;color:#fff;text-decoration:none;display:flex;align-items:flex-end;min-height:300px;background:var(--kakao)}
+.kafel:first-child{grid-row:span 2}
+.kafel picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s ease}
+.kafel:hover picture img{transform:scale(1.04)}
+.kafel::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(18,12,9,.9) 0%,rgba(18,12,9,.45) 55%,rgba(18,12,9,0) 80%)}
+.kafel .txt{position:relative;z-index:2;padding:clamp(22px,3vw,40px);max-width:520px}
+.kafel h3{font-size:clamp(28px,2.8vw,40px);margin-bottom:10px}
+.kafel p{margin:0 0 16px;color:rgba(255,255,255,.86);font-size:15px}
+.kafel .wiecej{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:14px}
+.kafel .wiecej .romb{font-size:9px}
+.poczta{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:22px}
+.poczta div{border:1px solid var(--linia);padding:24px 26px;background:#fff}
+.poczta h3{font-size:24px;margin-bottom:8px;display:flex;gap:12px;align-items:center}
+.poczta h3 .romb{font-size:11px}
+.poczta p{margin:0;font-size:15px;color:#5A4E48}
+
+/* dla firm */
+.firmy{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,90px);align-items:start}
+.lista{list-style:none;margin:30px 0 0;padding:0}
+.lista li{display:grid;grid-template-columns:22px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--linia)}
+.lista li:first-child{border-top:1px solid var(--linia)}
+.lista .romb{font-size:11px;margin-top:9px}
+.lista b{display:block;font-size:16px}
+.lista span{color:#5A4E48;font-size:15px}
+form.zap{background:#fff;padding:clamp(24px,3vw,40px);border-top:3px solid var(--miedz);box-shadow:0 20px 50px rgba(34,26,22,.08)}
+form.zap h3{margin-bottom:6px}
+form.zap > p{color:#5A4E48;font-size:15px}
+.pole{display:block;margin-bottom:14px}
+.pole span{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+.pole input,.pole textarea,.pole select{width:100%;font:inherit;font-size:16px;padding:13px 14px;border:1px solid #D8D4D2;background:#fff;color:var(--tekst);border-radius:0}
+.pole input:focus,.pole textarea:focus,.pole select:focus{outline:2px solid var(--miedz);outline-offset:-1px;border-color:var(--miedz)}
+.dwa{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+form.zap .btn{width:100%;margin-top:6px}
+.info-form{font-size:12.5px;color:#7A6E68;margin:12px 0 0}
+
+/* kontakt */
+.kontakt{display:grid;grid-template-columns:1fr 1.2fr;gap:0;background:#fff}
+.kontakt .dane{padding:clamp(30px,4vw,56px)}
+.kontakt dl{margin:26px 0 0;display:grid;grid-template-columns:auto 1fr;gap:12px 22px;font-size:16px}
+.kontakt dt{font-weight:700;color:var(--miedz)}
+.kontakt dd{margin:0}
+.kontakt dd a{text-decoration:none;font-weight:600}
+.mapa{min-height:420px;background:#E9E7E6 url(img/pudelko-640.webp) center/cover;position:relative}
+.mapa iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* stopka */
+.stopka{background:#fff;border-top:1px solid var(--linia);padding:56px 0 30px;font-size:14.5px;color:#4F4540}
+.stopka .siatka{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
+.stopka h4{font:700 13px/1 "Manrope",sans-serif;letter-spacing:.08em;margin:6px 0 16px;color:var(--tekst)}
+.stopka ul{list-style:none;margin:0;padding:0}
+.stopka li{margin:0 0 8px}
+.stopka a{text-decoration:none}
+.stopka a:hover{color:var(--miedz)}
+.stopka .logo{color:var(--tekst);margin-bottom:16px}
+.stopka .spod{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;margin-top:40px;padding-top:22px;border-top:1px solid var(--linia);font-size:13.5px}
+
+/* menu mobilne */
+.panel{position:fixed;inset:0;z-index:50;background:var(--gorzka);color:#fff;display:flex;flex-direction:column;padding:22px 24px 30px;transform:translateY(-100%);transition:transform .35s ease;visibility:hidden}
+.panel.otw{transform:none;visibility:visible}
+.panel .gora{display:flex;justify-content:space-between;align-items:center}
+.panel .zamknij{width:46px;height:46px;background:none;border:0;color:#fff;cursor:pointer;position:relative}
+.panel .zamknij::before,.panel .zamknij::after{content:"";position:absolute;left:11px;right:11px;top:22px;height:2px;background:currentColor;transform:rotate(45deg)}
+.panel .zamknij::after{transform:rotate(-45deg)}
+.panel nav{display:flex;flex-direction:column;margin-top:36px}
+.panel nav a{font-family:"Cormorant",serif;font-size:34px;text-decoration:none;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.1);display:flex;align-items:center;gap:16px}
+.panel nav a .romb{font-size:12px}
+.panel .dol{margin-top:auto;display:flex;flex-direction:column;gap:12px}
+
+@media (max-width:1100px){
+  .menu{display:none}
+  .burger{display:block}
+  .tasma{grid-auto-columns:calc((100% - 2*18px)/3);gap:18px}
+}
+@media (max-width:860px){
+  .smak .wrap,.firmy,.kontakt{grid-template-columns:1fr}
+  .okno{max-width:440px}
+  .prezenty{grid-template-columns:1fr;grid-template-rows:none;min-height:0}
+  .kafel:first-child{grid-row:auto;min-height:420px}
+  .poczta{grid-template-columns:1fr}
+  .stopka .siatka{grid-template-columns:1fr 1fr}
+  .stopka .siatka > div:first-child{grid-column:1/-1}
+  .naglowek{flex-direction:column;align-items:flex-start;gap:18px;margin-bottom:30px}
+  .strzalki{display:none}
+  .tasma{grid-auto-columns:62%}
+  .hero-pasek{display:none}
+}
+@media (max-width:600px){
+  .top .wrap{height:72px}
+  .logo svg{width:40px;height:40px}
+  .logo .nazwa{font-size:18px}
+  .koszyk{display:none}
+  .hero{align-items:flex-end;min-height:100svh}
+  .hero picture img{object-position:62% 50%}
+  .hero::after{background:linear-gradient(0deg,rgba(18,12,9,.92) 0%,rgba(18,12,9,.72) 48%,rgba(18,12,9,.25) 78%,rgba(18,12,9,.45) 100%)}
+  .hero .wrap{padding-top:96px;padding-bottom:32px}
+  .hero h1{font-size:clamp(36px,10.4vw,46px);margin-bottom:16px}
+  .hero p.lead{font-size:15.5px;margin-bottom:26px}
+  .hero .akcje{flex-direction:column;align-items:stretch;gap:12px}
+  .hero .btn{width:100%}
+  .hero .tel{justify-content:center;min-height:44px}
+  .tasma{grid-auto-columns:78%;gap:14px}
+  .tasma.prod-t{grid-auto-columns:68%}
+  .cechy{grid-template-columns:1fr;gap:16px}
+  .cechy li{display:grid;grid-template-columns:72px 1fr;align-items:center;gap:12px}
+  .cechy b{margin:0;font-size:30px}
+  .dwa{grid-template-columns:1fr}
+  .kontakt dl{grid-template-columns:1fr;gap:2px}
+  .kontakt dd{margin-bottom:12px}
+  .mapa{min-height:320px}
+}
+@media (max-width:600px) and (max-height:700px){
+  .hero h1{font-size:34px;margin-bottom:12px}
+  .hero p.lead{font-size:14.5px;line-height:1.55;margin-bottom:24px}
+  .hero .btn{min-height:48px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<style>
+.wylinka-badge{display:inline-flex;align-items:center;gap:.4em;color:inherit;text-decoration:none;font-size:.875em;line-height:1;opacity:.85}
+.wylinka-badge:hover,.wylinka-badge:focus-visible{opacity:1}
+.wylinka-badge:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:2px}
+.wylinka-badge svg{width:18px;height:18px;flex:none;overflow:visible}
+.wylinka-badge b{font-weight:600}
+.wylinka-badge .wy-old{opacity:.45;transform-origin:40px 30px;transition:transform .32s cubic-bezier(.3,.7,.4,1),opacity .32s ease-out}
+.wylinka-badge .wy-pod{opacity:0;transition:opacity .2s ease-out .08s}
+.wylinka-badge:hover .wy-old,.wylinka-badge:focus-visible .wy-old{transform:translate(9px,7px) rotate(9deg);opacity:0}
+.wylinka-badge:hover .wy-pod,.wylinka-badge:focus-visible .wy-pod{opacity:1}
+@media (prefers-reduced-motion:reduce){.wylinka-badge .wy-old,.wylinka-badge .wy-pod{transition:none}.wylinka-badge:hover .wy-old,.wylinka-badge:focus-visible .wy-old{transform:none;opacity:.45}.wylinka-badge:hover .wy-pod,.wylinka-badge:focus-visible .wy-pod{opacity:0}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="miedz" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D9956B"/><stop offset=".55" stop-color="#B36631"/><stop offset="1" stop-color="#9A5326"/></linearGradient>
+    <symbol id="znak" viewBox="0 0 100 100"><rect x="17" y="17" width="66" height="66" transform="rotate(45 50 50)" fill="url(#miedz)"/><text x="35" y="50" font-family="Cormorant,Georgia,serif" font-weight="600" font-size="38" fill="#fff">L</text><text x="47" y="74" font-family="Cormorant,Georgia,serif" font-weight="600" font-size="38" fill="#fff">C</text></symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#" aria-label="La Chocola Boutique - strona główna"><svg aria-hidden="true"><use href="#znak"/></svg><span class="nazwa">LA CHOCOLA<small>BOUTIQUE</small></span></a>
+    <nav class="menu" aria-label="Menu główne">
+      <a href="#kolekcje">Kolekcje</a>
+      <a href="#sklep">Sklep</a>
+      <a href="#prezenty">Prezenty</a>
+      <a href="#firmy">Dla firm</a>
+      <a href="#smak">O nas</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <a class="koszyk" href="#sklep"><span class="romb"></span>Koszyk (0)</a>
+    <button class="burger" type="button" aria-label="Otwórz menu" aria-expanded="false" aria-controls="panel"><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="panel" id="panel" aria-hidden="true">
+  <div class="gora">
+    <a class="logo" href="#"><svg aria-hidden="true"><use href="#znak"/></svg><span class="nazwa">LA CHOCOLA<small>BOUTIQUE</small></span></a>
+    <button class="zamknij" type="button" aria-label="Zamknij menu"></button>
+  </div>
+  <nav aria-label="Menu mobilne">
+    <a href="#kolekcje"><span class="romb"></span>Kolekcje</a>
+    <a href="#sklep"><span class="romb"></span>Sklep</a>
+    <a href="#prezenty"><span class="romb"></span>Prezenty</a>
+    <a href="#firmy"><span class="romb"></span>Dla firm</a>
+    <a href="#smak"><span class="romb"></span>O nas</a>
+    <a href="#kontakt"><span class="romb"></span>Kontakt</a>
+  </nav>
+  <div class="dol">
+    <a class="btn btn-miedz" href="#sklep">Przejdź do sklepu</a>
+    <a class="btn btn-obrys" href="tel:+48786867602">Zadzwoń: 786 867 602</a>
+  </div>
+</div>
+
+<main>
+<section class="hero">
+  <picture>
+    <img src="img/hero-1600.webp" srcset="img/hero-640.webp 640w, img/hero-1024.webp 1024w, img/hero-1600.webp 1600w, img/hero-1920.webp 1920w" sizes="100vw" width="1920" height="1282" alt="Czarne pudełka La Chocola z okienkiem w kształcie rombu, wokół połamane czekolady z dodatkami" fetchpriority="high">
+  </picture>
+  <div class="wrap">
+    <div class="hero-txt">
+      <h1>Czekolady i praliny premium na prezent <em>Smak absolutny</em></h1>
+      <p class="lead">Ręcznie robione czekolady, praliny, czekoladowe cygara i kremy z najlepszych ziaren kakaowca, w opakowaniach, które cieszą, zanim się je otworzy.</p>
+      <div class="akcje">
+        <a class="btn btn-miedz" href="#sklep">Wybierz prezent <span class="romb"></span></a>
+        <a class="tel" href="tel:+48786867602"><span class="romb"></span>786 867 602</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-pasek">
+    <ul>
+      <li><span class="romb"></span>Ręcznie produkowane</li>
+      <li><span class="romb"></span>Wysyłka do 24 godzin</li>
+      <li><span class="romb"></span>Bilecik z dedykacją do zamówienia</li>
+      <li><span class="romb"></span>Butik w Kielcach, Kochanowskiego 24B</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sekcja" id="kolekcje">
+  <div class="wrap">
+    <div class="naglowek">
+      <div>
+        <div class="sep lewy"><span class="romb"></span></div>
+        <h2>Sześć kolekcji La Chocola</h2>
+      </div>
+      <p>Wyborna czekolada połączona z nieoczywistymi dodatkami i aromatami. Każda kolekcja w eleganckim opakowaniu z okienkiem w romb.</p>
+      <div class="strzalki" data-dla="t-kol"><button class="wstecz" type="button" aria-label="Poprzednie"></button><button class="dal" type="button" aria-label="Następne"></button></div>
+    </div>
+    <div class="tasma" id="t-kol">
+      <a class="kol" href="#sklep"><div class="foto"><img src="img/k-czekolady-480.webp" srcset="img/k-czekolady-480.webp 480w, img/k-czekolady-800.webp 800w" sizes="(max-width:600px) 78vw, (max-width:1100px) 32vw, 300px" width="800" height="534" loading="lazy" alt="Tabliczki czekolady z bakaliami, pistacjami i żurawiną"></div><h3><span class="romb"></span>Czekolady</h3><p>Kuwertura gorzka, mleczna i biała z owocami, orzechami i przyprawami.</p></a>
+      <a class="kol" href="#sklep"><div class="foto"><img src="img/k-praliny-480.webp" srcset="img/k-praliny-480.webp 480w, img/k-praliny-800.webp 800w" sizes="(max-width:600px) 78vw, (max-width:1100px) 32vw, 300px" width="800" height="536" loading="lazy" alt="Praliny w kształcie serc, piramid i batoników"></div><h3><span class="romb"></span>Praliny i czekoladki</h3><p>Bombonierki Golden, Elysian, Delight, Ambrosial i Velvet Quartet.</p></a>
+      <a class="kol" href="#sklep"><div class="foto"><img src="img/k-wine-480.webp" srcset="img/k-wine-480.webp 480w, img/k-wine-800.webp 800w" sizes="(max-width:600px) 78vw, (max-width:1100px) 32vw, 300px" width="800" height="534" loading="lazy" alt="Czekoladki Sommelier choco wine z płatkami róż"></div><h3><span class="romb"></span>Sommelier choco wine</h3><p>Czekoladki skomponowane do wina czerwonego, różowego i białego.</p></a>
+      <a class="kol" href="#sklep"><div class="foto"><img src="img/k-cygara-480.webp" srcset="img/k-cygara-480.webp 480w, img/k-cygara-800.webp 800w" sizes="(max-width:600px) 78vw, (max-width:1100px) 32vw, 300px" width="800" height="534" loading="lazy" alt="Czekoladowe cygaro La Chocola"></div><h3><span class="romb"></span>Czekoladowe cygara</h3><p>Chococygar w eleganckiej kasetce, prezent dla koneserów.</p></a>
+      <a class="kol" href="#sklep"><div class="foto"><img src="img/k-kremy-480.webp" srcset="img/k-kremy-480.webp 480w, img/k-kremy-800.webp 800w" sizes="(max-width:600px) 78vw, (max-width:1100px) 32vw, 300px" width="800" height="534" loading="lazy" alt="Słoiczki kremów czekoladowych La Chocola"></div><h3><span class="romb"></span>Kremy czekoladowe</h3><p>Aksamitne kremy połączone z wybornymi dodatkami.</p></a>
+      <a class="kol" href="#prezenty"><div class="foto"><img src="img/k-event-480.webp" srcset="img/k-event-480.webp 480w, img/k-event-800.webp 800w" sizes="(max-width:600px) 78vw, (max-width:1100px) 32vw, 300px" width="800" height="534" loading="lazy" alt="Białe czekoladki w kształcie serc na łyżeczkach, obok biała róża"></div><h3><span class="romb"></span>Event &amp; Party</h3><p>Mini serca i różyczki z białej czekolady na słodki stół.</p></a>
+    </div>
+  </div>
+</section>
+
+<section class="sekcja szara" id="sklep">
+  <div class="wrap">
+    <div class="naglowek">
+      <div>
+        <div class="sep lewy"><span class="romb"></span></div>
+        <h2>Prosto z butiku</h2>
+      </div>
+      <p>Kilka pozycji z obecnego sklepu. Koszyk, płatności online i wysyłka działają na każdym telefonie, bez zakładania konta.</p>
+      <div class="strzalki" data-dla="t-prod"><button class="wstecz" type="button" aria-label="Poprzednie"></button><button class="dal" type="button" aria-label="Następne"></button></div>
+    </div>
+    <div class="tasma prod-t" id="t-prod">
+      <div class="prod"><div class="foto"><img src="img/prod-03-480.webp" srcset="img/prod-03-480.webp 480w, img/prod-03-720.webp 720w" sizes="(max-width:600px) 68vw, 300px" width="720" height="720" loading="lazy" alt="Czekolada gorzka z płatkami róży"></div><div class="opis"><h3>Czekolada gorzka z suszonymi płatkami róży, dekorowana białą czekoladą</h3><div class="dol"><span class="cena">30 zł</span><button class="btn btn-ciemny" type="button">Do koszyka</button></div></div></div>
+      <div class="prod"><div class="foto"><img src="img/prod-06-480.webp" srcset="img/prod-06-480.webp 480w, img/prod-06-720.webp 720w" sizes="(max-width:600px) 68vw, 300px" width="720" height="484" loading="lazy" alt="Bombonierka Praliny Golden"></div><div class="opis"><h3>Praliny Golden, bombonierka 124 g, 4 sztuki</h3><div class="dol"><span class="cena">39 zł</span><button class="btn btn-ciemny" type="button">Do koszyka</button></div></div></div>
+      <div class="prod"><div class="foto"><img src="img/prod-14-480.webp" srcset="img/prod-14-480.webp 480w, img/prod-14-720.webp 720w" sizes="(max-width:600px) 68vw, 300px" width="720" height="720" loading="lazy" alt="Czekoladki Sommelier Choco Red Wine"></div><div class="opis"><h3>Czekoladki Sommelier Choco Red Wine</h3><div class="dol"><span class="cena">38 zł</span><button class="btn btn-ciemny" type="button">Do koszyka</button></div></div></div>
+      <div class="prod"><div class="foto"><img src="img/prod-13-480.webp" srcset="img/prod-13-480.webp 480w, img/prod-13-720.webp 720w" sizes="(max-width:600px) 68vw, 300px" width="720" height="720" loading="lazy" alt="Kasetka czekoladek Chococygar"></div><div class="opis"><h3>Czekoladki Chococygar 270 g, 10 sztuk w kasetce</h3><div class="dol"><span class="cena">122 zł</span><button class="btn btn-ciemny" type="button">Do koszyka</button></div></div></div>
+      <div class="prod"><div class="foto"><img src="img/prod-18-480.webp" srcset="img/prod-18-480.webp 480w, img/prod-18-720.webp 720w" sizes="(max-width:600px) 68vw, 300px" width="720" height="484" loading="lazy" alt="Praliny Ambrosial Premium w otwartej szkatułce"></div><div class="opis"><h3>Praliny Ambrosial Premium 279 g, 9 pralin</h3><div class="dol"><span class="cena">98 zł</span><button class="btn btn-ciemny" type="button">Do koszyka</button></div></div></div>
+      <div class="prod"><div class="foto"><img src="img/prod-10-480.webp" srcset="img/prod-10-480.webp 480w, img/prod-10-720.webp 720w" sizes="(max-width:600px) 68vw, 300px" width="720" height="484" loading="lazy" alt="Bombonierka Praliny Velvet Quartet"></div><div class="opis"><h3>Praliny Velvet Quartet, bombonierka 124 g, 4 sztuki</h3><div class="dol"><span class="cena">39 zł</span><button class="btn btn-ciemny" type="button">Do koszyka</button></div></div></div>
+      <div class="prod"><div class="foto"><img src="img/prod-00-480.webp" srcset="img/prod-00-480.webp 480w, img/prod-00-720.webp 720w" sizes="(max-width:600px) 68vw, 300px" width="720" height="720" loading="lazy" alt="Czekolada gorzka z bakaliami i chipsami bananowymi"></div><div class="opis"><h3>Czekolada gorzka z bakaliami i chipsami bananowymi</h3><div class="dol"><span class="cena">30 zł</span><button class="btn btn-ciemny" type="button">Do koszyka</button></div></div></div>
+      <div class="prod"><div class="foto"><img src="img/prod-19-480.webp" srcset="img/prod-19-480.webp 480w, img/prod-19-720.webp 720w" sizes="(max-width:600px) 68vw, 300px" width="720" height="720" loading="lazy" alt="Praliny Ambrosial w białym opakowaniu"></div><div class="opis"><h3>Praliny Ambrosial</h3><div class="dol"><span class="cena">71 zł</span><button class="btn btn-ciemny" type="button">Do koszyka</button></div></div></div>
+    </div>
+    <p class="uwaga-cen">Nazwy i ceny przepisane z obecnego sklepu lachocola.pl (26.11.2026).</p>
+    <div class="kat-linki">
+      <a href="#sklep">Czekolady na prezent</a><a href="#sklep">Praliny na prezent</a><a href="#sklep">Sommelier choco wine na prezent</a><a href="#sklep">Cygaro na prezent</a><a href="#sklep">Kremy czekoladowe na prezent</a><a href="#sklep">Inspiracje na słodkie przyjęcia</a>
+    </div>
+  </div>
+</section>
+
+<section class="sekcja smak" id="smak">
+  <div class="wrap">
+    <div class="okno">
+      <div class="ramka"></div>
+      <picture><img src="img/smak-640.webp" srcset="img/smak-640.webp 640w, img/smak-1200.webp 1200w" sizes="(max-width:860px) 90vw, 560px" width="1200" height="801" loading="lazy" alt="Ręcznie łamana czekolada z żurawiną i orzechami"></picture>
+    </div>
+    <div>
+      <div class="sep lewy"><span class="romb"></span></div>
+      <h2>Marzyliście kiedyś o <em>smaku absolutnym?</em></h2>
+      <p>Takim, który wprawia zmysły w euforię, a ta przyjemność trwa i trwa. La Chocola powstała z poszukiwania właśnie takiego smaku: czekolady z najlepszych ziaren kakaowca, połączonej z nieoczywistymi dodatkami i aromatami.</p>
+      <p>Wszystkie słodkości tworzymy ręcznie i pakujemy z dbałością o każdy detal, żeby każdy, kto dostanie La Chocola, mógł poczuć się wyjątkowo.</p>
+      <ul class="cechy">
+        <li><b>100%</b><span>ręcznie produkowane słodkości</span></li>
+        <li><b>6</b><span>kolekcji, od czekolad po kremy</span></li>
+        <li><b>24 h</b><span>wysyłka zamówień ze sklepu</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sekcja" id="prezenty">
+  <div class="wrap">
+    <div class="naglowek">
+      <div>
+        <div class="sep lewy"><span class="romb"></span></div>
+        <h2>Prezent na każdą okazję</h2>
+      </div>
+      <p>Dla bliskiej osoby, dla klientów firmy albo na słodki stół. Do każdego zamówienia dołączymy bilecik z dedykacją.</p>
+    </div>
+    <div class="prezenty">
+      <a class="kafel" href="#sklep"><picture><img src="img/p-bliscy-640.webp" srcset="img/p-bliscy-640.webp 640w, img/p-bliscy-1200.webp 1200w" sizes="(max-width:860px) 100vw, 680px" width="1200" height="801" loading="lazy" alt="Gorzka czekolada z różyczką z białej czekolady obok różowej róży"></picture><div class="txt"><h3>Dla bliskiej osoby</h3><p>Urodziny, rocznica, podziękowanie. Czekolada i kwiaty to połączenie, które zawsze trafia.</p><span class="wiecej"><span class="romb"></span>Wybierz zestaw</span></div></a>
+      <a class="kafel" href="#firmy"><picture><img src="img/p-firmy-640.webp" srcset="img/p-firmy-640.webp 640w, img/p-firmy-1200.webp 1200w" sizes="(max-width:860px) 100vw, 540px" width="1200" height="801" loading="lazy" alt="Czarne opakowania czekolad La Chocola"></picture><div class="txt"><h3>Prezenty firmowe</h3><p>Eleganckie upominki dla klientów i pracowników.</p><span class="wiecej"><span class="romb"></span>Oferta dla firm</span></div></a>
+      <a class="kafel" href="#kolekcje"><picture><img src="img/p-przyjecia-640.webp" srcset="img/p-przyjecia-640.webp 640w, img/p-przyjecia-1200.webp 1200w" sizes="(max-width:860px) 100vw, 540px" width="1200" height="801" loading="lazy" alt="Białe czekoladki pod szklanym kloszem"></picture><div class="txt"><h3>Słodki stół na przyjęcie</h3><p>Linia Event &amp; Party na wesela i uroczystości.</p><span class="wiecej"><span class="romb"></span>Zobacz inspiracje</span></div></a>
+    </div>
+    <div class="poczta">
+      <div><h3><span class="romb"></span>Poczta prezentowa</h3><p>Bilecik z dedykacją i elegancka torba. Paczka dociera nieuszkodzona.</p></div>
+      <div><h3><span class="romb"></span>Kalendarz wysyłek</h3><p>Podajesz daty i adresy, a my wysyłamy prezenty bliskim na czas, przez cały rok.</p></div>
+      <div><h3><span class="romb"></span>Zamów z wyprzedzeniem</h3><p>Prezenty pod choinkę i na ważne okazje możesz zamówić dużo wcześniej.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sekcja szara" id="firmy">
+  <div class="wrap firmy">
+    <div>
+      <div class="sep lewy"><span class="romb"></span></div>
+      <h2>Współpraca dla firm</h2>
+      <p style="margin-top:22px">Czekolady, praliny i kremy La Chocola to prezent firmowy z klasą, a także uzupełnienie oferty miejsc, które cenią wyjątkowe smaki.</p>
+      <ul class="lista">
+        <li><span class="romb"></span><div><b>Prezenty firmowe</b><span>Upominki dla klientów i pracowników: awans, jubileusz pracy, święta.</span></div></li>
+        <li><span class="romb"></span><div><b>Kawiarnie i cukiernie</b><span>Flagowe czekolady i praliny oraz kremy czekoladowe z dodatkami.</span></div></li>
+        <li><span class="romb"></span><div><b>Galerie kawy i herbaty</b><span>Słodkie uzupełnienie oferty butików z kawą i herbatą.</span></div></li>
+        <li><span class="romb"></span><div><b>Galerie win</b><span>Ekskluzywne produkty, w tym czekoladki Sommelier choco wine.</span></div></li>
+        <li><span class="romb"></span><div><b>Eventy i uroczystości</b><span>Czekoladowe dzieła na słodkie stoły.</span></div></li>
+      </ul>
+    </div>
+    <form class="zap" onsubmit="event.preventDefault();this.querySelector('.info-form').textContent='To podgląd, formularz nie wysyła wiadomości. Na docelowej stronie zapytanie trafi na sklep@lachocola.pl.'">
+      <h3>Zapytanie o ofertę dla firmy</h3>
+      <p>Napisz, czego szukasz. Odpowiemy z propozycją i wyceną.</p>
+      <div class="dwa">
+        <label class="pole"><span>Imię i nazwisko</span><input type="text" autocomplete="name" required></label>
+        <label class="pole"><span>Firma</span><input type="text" autocomplete="organization"></label>
+      </div>
+      <div class="dwa">
+        <label class="pole"><span>E-mail</span><input type="email" autocomplete="email" required></label>
+        <label class="pole"><span>Telefon</span><input type="tel" autocomplete="tel"></label>
+      </div>
+      <label class="pole"><span>Czego dotyczy zapytanie</span><select><option>Prezenty firmowe</option><option>Oferta dla kawiarni lub cukierni</option><option>Galeria kawy, herbaty lub win</option><option>Słodki stół na event</option><option>Inne</option></select></label>
+      <label class="pole"><span>Wiadomość</span><textarea rows="4" placeholder="Np. 60 zestawów na święta, logo firmy na bileciku"></textarea></label>
+      <button class="btn btn-miedz" type="submit">Wyślij zapytanie <span class="romb"></span></button>
+      <p class="info-form">Odpowiadamy pn-pt w godzinach 9:00-16:00.</p>
+    </form>
+  </div>
+</section>
+
+<section class="sekcja" id="kontakt">
+  <div class="wrap">
+    <div class="kontakt">
+      <div class="dane">
+        <div class="sep lewy"><span class="romb"></span></div>
+        <h2>Zapraszamy do butiku</h2>
+        <dl>
+          <dt>Adres</dt><dd>La Chocola Boutique<br>ul. J. Kochanowskiego 24B<br>25-384 Kielce</dd>
+          <dt>Godziny</dt><dd>pn-pt 9:00-16:00<br>sob-nd nieczynne</dd>
+          <dt>Telefon</dt><dd><a href="tel:+48786867602">+48 786 867 602</a></dd>
+          <dt>E-mail</dt><dd><a href="mailto:sklep@lachocola.pl">sklep@lachocola.pl</a></dd>
+        </dl>
+      </div>
+      <div class="mapa" id="mapa" data-src="https://www.google.com/maps?q=Kochanowskiego+24B,+25-384+Kielce&amp;output=embed" aria-label="Mapa dojazdu"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="stopka">
+  <div class="wrap">
+    <div class="siatka">
+      <div>
+        <a class="logo" href="#"><svg aria-hidden="true"><use href="#znak"/></svg><span class="nazwa">LA CHOCOLA<small>BOUTIQUE</small></span></a>
+        <p>Wykwintne czekolady premium, ręcznie robione i pięknie opakowane.</p>
+      </div>
+      <div><h4>PRODUKTY</h4><ul><li><a href="#kolekcje">Czekolady</a></li><li><a href="#kolekcje">Praliny i czekoladki</a></li><li><a href="#kolekcje">Sommelier choco wine</a></li><li><a href="#kolekcje">Czekoladowe cygara</a></li><li><a href="#kolekcje">Kremy czekoladowe</a></li></ul></div>
+      <div><h4>DLA KLIENTÓW</h4><ul><li><a href="#">Regulamin</a></li><li><a href="#">Koszty dostawy</a></li><li><a href="#">Zwroty i reklamacje</a></li><li><a href="#">Polityka prywatności</a></li></ul></div>
+      <div><h4>KONTAKT</h4><ul><li><a href="tel:+48786867602">786 867 602</a></li><li><a href="mailto:sklep@lachocola.pl">sklep@lachocola.pl</a></li><li><a href="https://www.facebook.com/sklepzczekolada" rel="noopener">Facebook</a></li><li><a href="https://www.instagram.com/la_chocola_boutique/" rel="noopener">Instagram</a></li></ul></div>
+    </div>
+    <div class="spod">
+      <span>&copy; <span id="rok">2026</span> La Chocola Boutique, Kielce</span>
+      <a class="wylinka-badge" href="https://wylinka.pl/?utm_source=lachocola.pl&amp;utm_medium=stopka&amp;utm_campaign=wykonanie" rel="noopener" title="Strona wykonana przez Wylinka"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false" fill="currentColor"><path d="M9.8 22.8l-1.2-7.9 2.2-3.7 15.5 4.6-.5 1.5-7.2 5.5 4.7 15.6 5-15.6 7 0 4.1 12.7-4.2-.9-2.6 1.8-.8-2.2-5.3 15.6-4.3 0 .4 .2-2.1 2.8-1.3-1.1 1.1-1.4-3.1 .2-.1-1.7 2.2-.1-5.7-16.5-4.8 .6-.8 3.1 0 .5-.3 .5 .8 2.2-1.6 .5-.4-1.3-.8 1.6-1.5-.8 .8-1.6-1.4 .6-.6-1.6 2.3-.8 .2-.4 1.3-4.8 5.9-.8-2.4-6.9zM15.2 13.7l-.1-.4-.4 .8-.1 .8 .1 1 .1 .4 .3 .7 .3-.9 .1-.7 0-.8z"/><path class="wy-pod" d="M37.1 49.8l-4.5-13.3 2.6-1.8 4.2 .9 .9 2.8 3-9.7 0-.5 .1-.8 3.2-8.4 .5-1 .6-1 .9-1.1 1.3-1 1.1-.7 1.4-.5 1.4-.3 .7 0 .9 0 1.2 .3 1.4 .6 .8 .5 .7 .7 .6 .7 .5 .9 .3 .9 .1 .9 0 .8-.2 .9-.5 .9-.5 .6-.7 .5-.7 .3-.1-.1 0-.1 .5-.5 .3-.7 .2-.5 0-.6-.1-.6-.3-.7-.4-.5-.4-.4-.5-.3-.6-.3-.7 0-.7 .1-.6 .1-.5 .4-.5 .5-.3 .5-.2 .7-.1 1.5-1.4 5.1-.8 3.3-.3 .7-.5 .7-6 17.5 1.9 .1-.1 1.7-3.1-.2 1.1 1.4-1.3 1.1-2.1-2.8 .4-.2z"/><path class="wy-old" d="M40.8 50l.4-.2-4.1 0-4.2-12.5 2.5-1.7 4.3 .9 .6 1.9 .6-1.6 0-.3 2.4-7.8 0-.5 .1-.8 3.2-8.4 .4-.8 .6-.9 .9-1.2 .9-.9 1.3-.8 1.4-.6 1.2-.3 1.4-.1 1.3 .1 .6 .2 .8 .3 1.1 .6 .9 .7 .7 .9 .5 .9 .3 .9 .1 1.1-.1 .9-.3 .9-.4 .7-.6 .7-.6 .4-.6 .2-.1-.1 0-.1 .5-.5 .3-.7 .2-.5 0-.5-.1-.6-.2-.6-.3-.5-.4-.5-.5-.3-.6-.3-.7-.1-.6 0-.6 .1-.6 .3-.6 .5-.3 .4-.2 .5-.1 .5-.1 1.5-1.4 5.1-.8 3.3-.3 .7-.5 .7-6 17.5 1.9 .1-.1 1.7-3.1-.2 1.1 1.4-1.3 1.1zM49.6 17.1l.6 1.7-1.5 1.9 .4 .4 1.8-2.1-.7-2.1zM48.1 28.3l.5 1.8-1.7 1.8 .4 .4 1.9-2-.6-2.2zM37.9 41.7l1.7-1.5-.4-.4-1.7 1.4zM42.6 38.7l-1.5 2.8 1.1 2-1.3 2.6 .5 .2 1.5-2.8-1.1-2 1.4-2.5z"/></svg><span>wykonanie: <b>Wylinka</b></span></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  document.getElementById('rok').textContent=new Date().getFullYear();
+  var panel=document.getElementById('panel'),burger=document.querySelector('.burger');
+  function menu(o){panel.classList.toggle('otw',o);panel.setAttribute('aria-hidden',!o);burger.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''}
+  burger.addEventListener('click',function(){menu(true)});
+  panel.querySelector('.zamknij').addEventListener('click',function(){menu(false)});
+  panel.querySelectorAll('nav a, .dol a').forEach(function(a){a.addEventListener('click',function(){menu(false)})});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')menu(false)});
+  // taśmy: strzałki + przeciąganie myszą
+  document.querySelectorAll('.strzalki').forEach(function(s){
+    var t=document.getElementById(s.dataset.dla);
+    function krok(){var c=t.firstElementChild;return c?c.getBoundingClientRect().width+22:300}
+    s.querySelector('.wstecz').addEventListener('click',function(){t.scrollBy({left:-krok(),behavior:'smooth'})});
+    s.querySelector('.dal').addEventListener('click',function(){t.scrollBy({left:krok(),behavior:'smooth'})});
+  });
+  document.querySelectorAll('.tasma').forEach(function(t){
+    var x0=0,s0=0,dn=false,ruch=false;
+    t.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;dn=true;ruch=false;x0=e.clientX;s0=t.scrollLeft});
+    window.addEventListener('pointermove',function(e){if(!dn)return;var d=e.clientX-x0;if(Math.abs(d)>5){ruch=true;t.classList.add('ciag')}t.scrollLeft=s0-d});
+    window.addEventListener('pointerup',function(){if(!dn)return;dn=false;t.classList.remove('ciag')});
+    t.addEventListener('click',function(e){if(ruch){e.preventDefault();ruch=false}},true);
+    t.addEventListener('dragstart',function(e){e.preventDefault()});
+  });
+  // mapa dopiero przy przewinięciu
+  var m=document.getElementById('mapa');
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(en,o){if(en[0].isIntersecting){var f=document.createElement('iframe');f.src=m.dataset.src;f.loading='lazy';f.title='Mapa: La Chocola Boutique, Kochanowskiego 24B, Kielce';f.referrerPolicy='no-referrer-when-downgrade';m.appendChild(f);o.disconnect()}},{rootMargin:'300px'}).observe(m);
+  }
+})();
+</script>
+</body>
+</html>
